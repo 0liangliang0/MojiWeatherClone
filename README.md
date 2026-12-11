@@ -42,7 +42,7 @@ MojiWeatherClone/
 
 ### 环境要求
 - macOS + Xcode 15 或更高版本
-- iOS 16.0+ 模拟器或真机
+- iOS 15.1+ 模拟器或真机
 
 ### 步骤
 1. 双击 `MojiWeatherClone.xcodeproj` 用 Xcode 打开

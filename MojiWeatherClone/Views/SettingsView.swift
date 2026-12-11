@@ -88,7 +88,6 @@ struct SettingsView: View {
                 .listRowBackground(Color.clear)
             }
             .listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
         }
         .navigationTitle("设置")
         .navigationBarTitleDisplayMode(.inline)
@@ -120,7 +119,7 @@ struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             ZStack {
                 Color(hex: "1B2A4A").ignoresSafeArea()
                 VStack(spacing: 24) {

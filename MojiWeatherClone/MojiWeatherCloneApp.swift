@@ -26,6 +26,10 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .default, options: [])
 
+        // iOS 15 兼容：隐藏 List 默认背景，让 SwiftUI 渐变背景透出
+        UITableView.appearance().backgroundColor = .clear
+        UITableViewCell.appearance().backgroundColor = .clear
+
         return true
     }
 }

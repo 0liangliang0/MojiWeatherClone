@@ -7,7 +7,7 @@ struct ContentView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            NavigationStack {
+            NavigationView {
                 MainWeatherView()
             }
             .tabItem {
@@ -15,7 +15,7 @@ struct ContentView: View {
             }
             .tag(0)
 
-            NavigationStack {
+            NavigationView {
                 CityListView()
             }
             .tabItem {
@@ -23,7 +23,7 @@ struct ContentView: View {
             }
             .tag(1)
 
-            NavigationStack {
+            NavigationView {
                 WeatherMapView()
             }
             .tabItem {
@@ -31,7 +31,7 @@ struct ContentView: View {
             }
             .tag(2)
 
-            NavigationStack {
+            NavigationView {
                 SettingsView()
             }
             .tabItem {

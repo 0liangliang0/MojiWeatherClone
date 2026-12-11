@@ -141,7 +141,6 @@ struct CityListView: View {
                         }
                     }
                     .listStyle(.insetGrouped)
-                    .scrollContentBackground(.hidden)
                 }
             }
         }

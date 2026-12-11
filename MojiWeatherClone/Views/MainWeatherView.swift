@@ -54,7 +54,7 @@ struct MainWeatherView: View {
             }
         }
         .sheet(isPresented: $showCityPicker) {
-            NavigationStack {
+            NavigationView {
                 CityListView()
             }
         }

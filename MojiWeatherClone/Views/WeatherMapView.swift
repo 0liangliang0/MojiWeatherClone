@@ -140,7 +140,7 @@ struct WeatherWebView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             WebViewContainer(url: URL(string: "https://www.windy.com/-Rainfall-thunder/rain?rain,35.0,105.0,5")!)
                 .ignoresSafeArea()
                 .navigationTitle("天气雷达图")
