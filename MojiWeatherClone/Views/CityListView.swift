@@ -22,7 +22,7 @@ struct CityListView: View {
                     TextField("搜索城市", text: $searchText)
                         .foregroundColor(.white)
                         .textFieldStyle(.plain)
-                        .onChange(of: searchText) { _, newValue in
+                        .onChange(of: searchText) { newValue in
                             Task { await search(newValue) }
                         }
                     if !searchText.isEmpty {

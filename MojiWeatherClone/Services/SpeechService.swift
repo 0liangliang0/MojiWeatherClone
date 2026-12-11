@@ -2,12 +2,13 @@ import Foundation
 import AVFoundation
 
 @MainActor
-class SpeechService: ObservableObject {
+class SpeechService: NSObject, ObservableObject {
     @Published var isSpeaking = false
 
     private let synthesizer = AVSpeechSynthesizer()
 
-    init() {
+    override init() {
+        super.init()
         synthesizer.delegate = self
     }
 
@@ -29,9 +30,7 @@ class SpeechService: ObservableObject {
         synthesizer.stopSpeaking(at: .immediate)
         isSpeaking = false
     }
-}
 
-extension SpeechService: AVSpeechSynthesizerDelegate {
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         Task { @MainActor in
             self.isSpeaking = false

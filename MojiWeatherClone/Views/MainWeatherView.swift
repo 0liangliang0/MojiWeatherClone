@@ -67,7 +67,7 @@ struct MainWeatherView: View {
         .onDisappear {
             viewModel.stopAutoRefresh()
         }
-        .onChange(of: cityManager.selectedCity) { _, newCity in
+        .onChange(of: cityManager.selectedCity) { newCity in
             if let city = newCity {
                 Task { await viewModel.loadWeather(for: city) }
             }
