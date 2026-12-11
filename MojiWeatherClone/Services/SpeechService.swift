@@ -30,7 +30,11 @@ class SpeechService: NSObject, ObservableObject {
         synthesizer.stopSpeaking(at: .immediate)
         isSpeaking = false
     }
+}
 
+// MARK: - AVSpeechSynthesizerDelegate
+// 协议一致性放在 extension 中，方法标记 nonisolated 以适应 @MainActor 隔离
+extension SpeechService: AVSpeechSynthesizerDelegate {
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         Task { @MainActor in
             self.isSpeaking = false
