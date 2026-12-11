@@ -54,8 +54,13 @@ struct WarningView: View {
             ))
         }
 
-        // 空气质量预警
-        if let aqi = airQuality?.hourly.us_aqi.first ?? nil, aqi > 100 {
+        // 空气质量预警（us_aqi 为 [Int?]，逐层解包）
+        var aqiValue = 0
+        if let aqiArray = airQuality?.hourly.us_aqi, let first = aqiArray.first, let value = first {
+            aqiValue = value
+        }
+        if aqiValue > 100 {
+            let aqi = aqiValue
             let level: WarningLevel = aqi > 200 ? .orange : .yellow
             result.append(WeatherWarning(
                 title: "空气质量提醒",

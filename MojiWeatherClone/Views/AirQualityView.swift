@@ -55,7 +55,9 @@ struct AirQualityDetailView: View {
         guard let aqi = response?.hourly.us_aqi, !aqi.isEmpty else { return 0 }
         let hour = Calendar.current.component(.hour, from: Date())
         let index = max(0, min(hour, aqi.count - 1))
-        return aqi[index] ?? aqi.first ?? 0
+        if let value = aqi[index] { return value }
+        if let first = aqi.first, let value = first { return value }
+        return 0
     }
 
     private var level: AQILevel { AQILevel.from(aqi: currentAQI) }

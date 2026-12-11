@@ -161,8 +161,12 @@ func calculateLifeIndices(weather: WeatherResponse, airQuality: AirQualityRespon
     let carWashLevel = precipProb > 40 || condition.isRain ? 3 : 1
     indices.append(LifeIndex(type: .carWash, level: carWashLevel, title: "洗车指数", description: carWashLevel == 3 ? "不宜洗车" : "适宜洗车", detail: carWashLevel == 3 ? "未来有降水，洗车后可能被雨水冲刷" : "天气晴好，适合洗车"))
 
-    // 运动指数
-    let sportsLevel = condition.isRain || airQuality != nil && (airQuality!.hourly.us_aqi.first ?? 0) > 100 ? 3 : temp > 30 || temp < 0 ? 2 : 1
+    // 运动指数（us_aqi 为 [Int?]，逐层解包）
+    var aqiValue = 0
+    if let aqiArray = airQuality?.hourly.us_aqi, let first = aqiArray.first, let value = first {
+        aqiValue = value
+    }
+    let sportsLevel = condition.isRain || aqiValue > 100 ? 3 : temp > 30 || temp < 0 ? 2 : 1
     indices.append(LifeIndex(type: .sports, level: sportsLevel, title: "运动指数", description: sportsLevel == 3 ? "不宜运动" : sportsLevel == 2 ? "谨慎运动" : "适宜运动", detail: sportsLevel == 3 ? "天气或空气质量不佳，建议室内运动" : sportsLevel == 2 ? "温度极端，注意运动强度和时间" : "天气适宜，可以外出运动"))
 
     // 出行指数

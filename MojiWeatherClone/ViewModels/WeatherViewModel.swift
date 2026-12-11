@@ -82,7 +82,9 @@ class WeatherViewModel: ObservableObject {
         guard let aqi = airQuality?.hourly.us_aqi, !aqi.isEmpty else { return nil }
         let currentHour = Calendar.current.component(.hour, from: Date())
         let index = min(currentHour, aqi.count - 1)
-        return aqi[index] ?? aqi.first ?? nil
+        if let value = aqi[index] { return value }
+        if let first = aqi.first, let value = first { return value }
+        return nil
     }
 
     var aqiLevel: AQILevel {
