@@ -5,51 +5,55 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+concurrency:
+  group: ipa-build
+  cancel-in-progress: false
+
 jobs:
   build:
-    name: Build and Export IPA
-    runs-on: macos-14
+    name: Build IPA
+    runs-on: macos-latest
+    timeout-minutes: 45
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_15.2.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode_15.1.app/Contents/Developer
+      - name: Show environment
+        run: |
+          sw_vers
+          xcodebuild -version
+          echo "Xcode path: $(xcode-select -p)"
 
-      - name: Show Xcode version
-        run: xcodebuild -version
-
-      - name: List schemes
-        run: xcodebuild -list -project MojiWeatherClone.xcodeproj
-
-      - name: Add simulator destination workaround & build
+      - name: Build unsigned archive
         run: |
           xcodebuild clean archive \
             -project MojiWeatherClone.xcodeproj \
             -scheme MojiWeatherClone \
             -configuration Release \
-            -archivePath $RUNNER_TEMP/MojiWeatherClone.xcarchive \
+            -archivePath "$RUNNER_TEMP/MojiWeatherClone.xcarchive" \
             -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            IPHONEOS_DEPLOYMENT_TARGET=16.0 \
-            -quiet
+            IPHONEOS_DEPLOYMENT_TARGET=16.0
 
-      - name: Package unsigned IPA manually
+      - name: Package IPA
         run: |
           set -e
-          ARCHIVE="$RUNNER_TEMP/MojiWeatherClone.xcarchive"
-          APP="$ARCHIVE/Products/Applications/MojiWeatherClone.app"
-          echo "App path: $APP"
-          ls -la "$ARCHIVE/Products/Applications/" || true
+          APP="$RUNNER_TEMP/MojiWeatherClone.xcarchive/Products/Applications/MojiWeatherClone.app"
+          if [ ! -d "$APP" ]; then
+            echo "::error::App bundle not found"
+            find "$RUNNER_TEMP/MojiWeatherClone.xcarchive" -maxdepth 4 -type d | head -40
+            exit 1
+          fi
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -q -r MojiWeatherClone.ipa Payload
+          echo "IPA size:"
           ls -lh MojiWeatherClone.ipa
 
-      - name: Upload IPA as artifact
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: MojiWeatherClone-IPA
