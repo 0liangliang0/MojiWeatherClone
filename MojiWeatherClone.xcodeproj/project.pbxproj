@@ -1,0 +1,526 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00000000000000000000001D /* MojiWeatherCloneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000001 /* MojiWeatherCloneApp.swift */; };
+		00000000000000000000001E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002 /* ContentView.swift */; };
+		00000000000000000000001F /* MainWeatherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000003 /* MainWeatherView.swift */; };
+		000000000000000000000020 /* HourlyForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000004 /* HourlyForecastView.swift */; };
+		000000000000000000000021 /* DailyForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000005 /* DailyForecastView.swift */; };
+		000000000000000000000022 /* LifeIndexView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000006 /* LifeIndexView.swift */; };
+		000000000000000000000023 /* WeatherDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000007 /* WeatherDetailView.swift */; };
+		000000000000000000000024 /* AirQualityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000008 /* AirQualityView.swift */; };
+		000000000000000000000025 /* CityListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000009 /* CityListView.swift */; };
+		000000000000000000000026 /* WeatherMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000A /* WeatherMapView.swift */; };
+		000000000000000000000027 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000B /* SettingsView.swift */; };
+		000000000000000000000028 /* WarningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000C /* WarningView.swift */; };
+		000000000000000000000029 /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000D /* Weather.swift */; };
+		00000000000000000000002A /* City.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000E /* City.swift */; };
+		00000000000000000000002B /* AirQuality.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000F /* AirQuality.swift */; };
+		00000000000000000000002C /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000010 /* LocationManager.swift */; };
+		00000000000000000000002D /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000011 /* WeatherService.swift */; };
+		00000000000000000000002E /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000012 /* SpeechService.swift */; };
+		00000000000000000000002F /* WeatherViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000013 /* WeatherViewModel.swift */; };
+		000000000000000000000030 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000014 /* Extensions.swift */; };
+		000000000000000000000031 /* WeatherWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000015 /* WeatherWidget.swift */; };
+		000000000000000000000032 /* WeatherWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000016 /* WeatherWidgetBundle.swift */; };
+		000000000000000000000033 /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000D /* Weather.swift */; };
+		000000000000000000000034 /* City.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000E /* City.swift */; };
+		000000000000000000000035 /* AirQuality.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000F /* AirQuality.swift */; };
+		000000000000000000000036 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000011 /* WeatherService.swift */; };
+		000000000000000000000037 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000014 /* Extensions.swift */; };
+		000000000000000000000038 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000017 /* Assets.xcassets */; };
+		000000000000000000000039 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000017 /* Assets.xcassets */; };
+		00000000000000000000003A /* WeatherWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001C /* WeatherWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		00000000000000000000003B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00000000000000000000003C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00000000000000000000003D;
+			remoteInfo = WeatherWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		00000000000000000000003E /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				00000000000000000000003A /* WeatherWidgetExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000001 /* MojiWeatherCloneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MojiWeatherCloneApp.swift; sourceTree = "<group>"; };
+		000000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		000000000000000000000003 /* MainWeatherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWeatherView.swift; sourceTree = "<group>"; };
+		000000000000000000000004 /* HourlyForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyForecastView.swift; sourceTree = "<group>"; };
+		000000000000000000000005 /* DailyForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyForecastView.swift; sourceTree = "<group>"; };
+		000000000000000000000006 /* LifeIndexView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeIndexView.swift; sourceTree = "<group>"; };
+		000000000000000000000007 /* WeatherDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherDetailView.swift; sourceTree = "<group>"; };
+		000000000000000000000008 /* AirQualityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirQualityView.swift; sourceTree = "<group>"; };
+		000000000000000000000009 /* CityListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityListView.swift; sourceTree = "<group>"; };
+		00000000000000000000000A /* WeatherMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherMapView.swift; sourceTree = "<group>"; };
+		00000000000000000000000B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		00000000000000000000000C /* WarningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarningView.swift; sourceTree = "<group>"; };
+		00000000000000000000000D /* Weather.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Weather.swift; sourceTree = "<group>"; };
+		00000000000000000000000E /* City.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = City.swift; sourceTree = "<group>"; };
+		00000000000000000000000F /* AirQuality.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirQuality.swift; sourceTree = "<group>"; };
+		000000000000000000000010 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		000000000000000000000011 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		000000000000000000000012 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		000000000000000000000013 /* WeatherViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherViewModel.swift; sourceTree = "<group>"; };
+		000000000000000000000014 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		000000000000000000000015 /* WeatherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherWidget.swift; sourceTree = "<group>"; };
+		000000000000000000000016 /* WeatherWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherWidgetBundle.swift; sourceTree = "<group>"; };
+		000000000000000000000017 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000000018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		000000000000000000000019 /* WidgetInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = WidgetInfo.plist; sourceTree = "<group>"; };
+		00000000000000000000001A /* Shared.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Shared.entitlements; sourceTree = "<group>"; };
+		00000000000000000000001B /* MojiWeatherClone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MojiWeatherClone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000001C /* WeatherWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = WeatherWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00000000000000000000003F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000040 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000041 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000042 /* MojiWeatherClone */,
+				00000000000000000000004A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000042 /* MojiWeatherClone */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000001 /* MojiWeatherCloneApp.swift */,
+				000000000000000000000043 /* Views */,
+				000000000000000000000044 /* Models */,
+				000000000000000000000045 /* Services */,
+				000000000000000000000046 /* ViewModels */,
+				000000000000000000000047 /* Extensions */,
+				000000000000000000000048 /* Widgets */,
+				000000000000000000000049 /* Resources */,
+			);
+			path = MojiWeatherClone;
+			sourceTree = "<group>";
+		};
+		000000000000000000000043 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000002 /* ContentView.swift */,
+				000000000000000000000003 /* MainWeatherView.swift */,
+				000000000000000000000004 /* HourlyForecastView.swift */,
+				000000000000000000000005 /* DailyForecastView.swift */,
+				000000000000000000000006 /* LifeIndexView.swift */,
+				000000000000000000000007 /* WeatherDetailView.swift */,
+				000000000000000000000008 /* AirQualityView.swift */,
+				000000000000000000000009 /* CityListView.swift */,
+				00000000000000000000000A /* WeatherMapView.swift */,
+				00000000000000000000000B /* SettingsView.swift */,
+				00000000000000000000000C /* WarningView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		000000000000000000000044 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000D /* Weather.swift */,
+				00000000000000000000000E /* City.swift */,
+				00000000000000000000000F /* AirQuality.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		000000000000000000000045 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000010 /* LocationManager.swift */,
+				000000000000000000000011 /* WeatherService.swift */,
+				000000000000000000000012 /* SpeechService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		000000000000000000000046 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000013 /* WeatherViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		000000000000000000000047 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000014 /* Extensions.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		000000000000000000000048 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000015 /* WeatherWidget.swift */,
+				000000000000000000000016 /* WeatherWidgetBundle.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		000000000000000000000049 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000017 /* Assets.xcassets */,
+				000000000000000000000018 /* Info.plist */,
+				000000000000000000000019 /* WidgetInfo.plist */,
+				00000000000000000000001A /* Shared.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		00000000000000000000004A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000001B /* MojiWeatherClone.app */,
+				00000000000000000000001C /* WeatherWidgetExtension.appex */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00000000000000000000004B /* MojiWeatherClone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000004C /* Build configuration list for PBXNativeTarget "MojiWeatherClone" */;
+			buildPhases = (
+				00000000000000000000004D /* Sources */,
+				00000000000000000000003F /* Frameworks */,
+				00000000000000000000004E /* Resources */,
+				00000000000000000000003E /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				00000000000000000000004F /* PBXTargetDependency */,
+			);
+			name = MojiWeatherClone;
+			productName = MojiWeatherClone;
+			productReference = 00000000000000000000001B /* MojiWeatherClone.app */;
+			productType = "com.apple.product-type.application";
+		};
+		00000000000000000000003D /* WeatherWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000050 /* Build configuration list for PBXNativeTarget "WeatherWidgetExtension" */;
+			buildPhases = (
+				000000000000000000000051 /* Sources */,
+				000000000000000000000040 /* Frameworks */,
+				000000000000000000000052 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WeatherWidgetExtension;
+			productName = WeatherWidgetExtension;
+			productReference = 00000000000000000000001C /* WeatherWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		00000000000000000000003C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					00000000000000000000004B = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					00000000000000000000003D = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000053 /* Build configuration list for PBXProject "MojiWeatherClone" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 000000000000000000000041;
+			productRefGroup = 00000000000000000000004A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00000000000000000000004B /* MojiWeatherClone */,
+				00000000000000000000003D /* WeatherWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00000000000000000000004E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000038 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000052 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000039 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000004D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000001D /* in Sources */,
+				00000000000000000000001E /* in Sources */,
+				00000000000000000000001F /* in Sources */,
+				000000000000000000000020 /* in Sources */,
+				000000000000000000000021 /* in Sources */,
+				000000000000000000000022 /* in Sources */,
+				000000000000000000000023 /* in Sources */,
+				000000000000000000000024 /* in Sources */,
+				000000000000000000000025 /* in Sources */,
+				000000000000000000000026 /* in Sources */,
+				000000000000000000000027 /* in Sources */,
+				000000000000000000000028 /* in Sources */,
+				000000000000000000000029 /* in Sources */,
+				00000000000000000000002A /* in Sources */,
+				00000000000000000000002B /* in Sources */,
+				00000000000000000000002C /* in Sources */,
+				00000000000000000000002D /* in Sources */,
+				00000000000000000000002E /* in Sources */,
+				00000000000000000000002F /* in Sources */,
+				000000000000000000000030 /* in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000051 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000031 /* in Sources */,
+				000000000000000000000032 /* in Sources */,
+				000000000000000000000033 /* in Sources */,
+				000000000000000000000034 /* in Sources */,
+				000000000000000000000035 /* in Sources */,
+				000000000000000000000036 /* in Sources */,
+				000000000000000000000037 /* in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		00000000000000000000004F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00000000000000000000003D /* WeatherWidgetExtension */;
+			targetProxy = 00000000000000000000003B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000054 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000055 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ONLY_ACTIVE_ARCH = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		000000000000000000000056 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "MojiWeatherClone/Resources/Shared.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "MojiWeatherClone/Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.weatherclone.app";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ENABLE_PREVIEWS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000057 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "MojiWeatherClone/Resources/Shared.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "MojiWeatherClone/Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.weatherclone.app";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000058 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "MojiWeatherClone/Resources/Shared.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "MojiWeatherClone/Resources/WidgetInfo.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.weatherclone.app.widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ENABLE_PREVIEWS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000059 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "MojiWeatherClone/Resources/Shared.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "MojiWeatherClone/Resources/WidgetInfo.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.weatherclone.app.widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000053 /* Build configuration list for PBXProject "MojiWeatherClone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000054 /* Debug */,
+				000000000000000000000055 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000004C /* Build configuration list for PBXNativeTarget "MojiWeatherClone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000056 /* Debug */,
+				000000000000000000000057 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000050 /* Build configuration list for PBXNativeTarget "WeatherWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000058 /* Debug */,
+				000000000000000000000059 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 00000000000000000000003C /* Project object */;
+}

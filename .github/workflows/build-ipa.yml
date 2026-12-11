@@ -1,0 +1,58 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and Export IPA
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.2.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode_15.1.app/Contents/Developer
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: List schemes
+        run: xcodebuild -list -project MojiWeatherClone.xcodeproj
+
+      - name: Add simulator destination workaround & build
+        run: |
+          xcodebuild clean archive \
+            -project MojiWeatherClone.xcodeproj \
+            -scheme MojiWeatherClone \
+            -configuration Release \
+            -archivePath $RUNNER_TEMP/MojiWeatherClone.xcarchive \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            IPHONEOS_DEPLOYMENT_TARGET=16.0 \
+            -quiet
+
+      - name: Package unsigned IPA manually
+        run: |
+          set -e
+          ARCHIVE="$RUNNER_TEMP/MojiWeatherClone.xcarchive"
+          APP="$ARCHIVE/Products/Applications/MojiWeatherClone.app"
+          echo "App path: $APP"
+          ls -la "$ARCHIVE/Products/Applications/" || true
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -q -r MojiWeatherClone.ipa Payload
+          ls -lh MojiWeatherClone.ipa
+
+      - name: Upload IPA as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MojiWeatherClone-IPA
+          path: MojiWeatherClone.ipa
+          if-no-files-found: error
+          retention-days: 90
