@@ -56,6 +56,18 @@ App 与小组件通过 App Group（`group.com.weatherclone.shared`）共享选�
 - 需要在 Apple Developer 后台创建该 App Group，或
 - 将 `Signing & Capabilities` 中的 App Groups 改为你自己的 Group ID（需同时修改代码中三处 `group.com.weatherclone.shared` 字符串：ContentView.swift、WeatherWidget.swift、SettingsView.swift）
 
+## CI 自动构建 IPA
+
+仓库已配置 GitHub Actions 工作流 `.github/workflows/build-ipa.yml`，每次推送到 `main` 分支或手动触发时，会在 GitHub 的 macOS 云主机上编译并导出 IPA：
+
+1. 进入仓库的 **Actions** 标签页
+2. 选择 **Build iOS IPA** 工作流，点击 **Run workflow**
+3. 构建完成后，在运行详情页底部 **Artifacts** 处下载 `MojiWeatherClone-IPA`
+
+> **关于IPA签名**：CI 生成的 IPA 为**未签名版本**（构建时禁用代码签名，因为云主机没有 Apple 证书）。它可用于验证代码能否成功编译，但**无法直接安装到真机**。若要安装到设备，请：
+> - 用本机 Xcode 编译（在 `Signing & Capabilities` 选择你的 Team），或
+> - 用你的开发者证书对 IPA 重新签名（需相应的 App ID 与描述文件）
+
 ## 数据来源
 
 全部数据来自 [Open-Meteo](https://open-meteo.com/) 免费 API：
